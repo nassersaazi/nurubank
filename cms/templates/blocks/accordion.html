@@ -1,0 +1,14 @@
+{% load wagtailcore_tags %}
+<div class="shell section">
+  <div class="divide-y divide-brand-900/15 border-y border-brand-900/15">
+    {% for item in value %}
+      <details class="group py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">
+          {{ item.question }}
+          <span class="text-brand-600 transition group-open:rotate-45" aria-hidden="true">+</span>
+        </summary>
+        <div class="prose-body mt-3">{{ item.answer|richtext }}</div>
+      </details>
+    {% endfor %}
+  </div>
+</div>

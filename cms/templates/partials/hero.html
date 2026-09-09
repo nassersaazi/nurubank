@@ -1,0 +1,45 @@
+{% load wagtailimages_tags %}
+{% with slides=page.hero_slides.all %}
+  {% if slides %}
+    <section
+      x-data="carousel({{ slides|length }})"
+      x-init="start()"
+      @mouseenter="pause()" @mouseleave="start()"
+      @focusin="pause()" @focusout="start()"
+      aria-roledescription="carousel"
+      aria-label="Featured"
+      class="relative bg-brand-900 text-white">
+      <div x-ref="track" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {% for slide in slides %}
+          <div role="group" aria-roledescription="slide"
+               aria-label="Slide {{ forloop.counter }} of {{ slides|length }}"
+               class="relative w-full flex-none snap-start">
+            {% if slide.image %}
+              {% image slide.image fill-1920x900 class="absolute inset-0 h-full w-full object-cover opacity-40" alt="" %}
+            {% endif %}
+            <div class="shell relative flex min-h-[26rem] flex-col justify-center py-16">
+              <h2 class="font-display text-4xl leading-tight sm:text-5xl">{{ slide.heading }}</h2>
+              {% if slide.text %}<p class="mt-4 max-w-xl text-lg text-white">{{ slide.text }}</p>{% endif %}
+              {% if slide.cta_label and slide.cta_href %}
+                <a href="{{ slide.cta_href }}" class="btn-primary mt-8 w-fit bg-brand-600 text-white hover:bg-brand-700">{{ slide.cta_label }}</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if slides|length > 1 %}
+        <div class="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-3">
+          {% for slide in slides %}
+            <button type="button" @click="go({{ forloop.counter0 }})"
+                    :aria-current="index === {{ forloop.counter0 }} ? 'true' : 'false'"
+                    :class="index === {{ forloop.counter0 }} ? 'bg-white' : 'bg-white/40'"
+                    class="h-3 w-3 rounded-full bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900">
+              <span class="sr-only">Go to slide {{ forloop.counter }}</span>
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endwith %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+  <div class="section bg-brand-900">
+    <div class="shell">
+      <nav aria-label="Breadcrumb" class="text-sm">
+        <a href="{{ page.get_parent.url }}" class="text-white/75 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{{ page.get_parent.title }}</a>
+        <span aria-hidden="true" class="mx-2 text-white/50">/</span>
+        <span class="text-white">{{ page.title }}</span>
+      </nav>
+      <h1 class="heading-1 mt-4 !text-white">{{ page.title }}</h1>
+      <p class="prose-body mt-4 text-lg !text-white/75">{{ page.summary }}</p>
+    </div>
+  </div>
+
+  {% if page.key_features %}
+    <div class="shell section !pb-0">
+      <h2 class="heading-2 text-2xl">Key features</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {% for feature in page.key_features %}
+          <li class="flex gap-3 rounded-md bg-brand-900/5 p-4 text-sm text-brand-900/80">
+            <span class="text-brand-600" aria-hidden="true">&#10003;</span>{{ feature.value }}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {% include_block page.body %}
+{% endblock %}

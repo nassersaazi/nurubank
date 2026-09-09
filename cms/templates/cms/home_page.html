@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+  {% include "partials/hero.html" %}
+
+  {% if page.intro %}
+    <div class="shell section">
+      <h1 class="heading-1">{{ page.title }}</h1>
+      <div class="prose-body mt-4 text-lg">{{ page.intro|richtext }}</div>
+    </div>
+  {% else %}
+    <h1 class="sr-only">{{ page.title }}</h1>
+  {% endif %}
+
+  {% include_block page.body %}
+
+  {% if latest_news %}
+    <section class="section bg-brand-900/5" aria-labelledby="latest-news">
+      <div class="shell">
+        <h2 id="latest-news" class="heading-2">Latest news</h2>
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {% for article in latest_news %}{% include "partials/news_card.html" %}{% endfor %}
+        </ul>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if open_jobs %}
+    <section class="shell section" aria-labelledby="open-roles-home">
+      <h2 id="open-roles-home" class="heading-2">Work with us</h2>
+      <ul class="mt-8 grid gap-6 lg:grid-cols-2">
+        {% for job in open_jobs %}{% include "partials/job_card.html" %}{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

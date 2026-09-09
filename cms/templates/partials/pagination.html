@@ -1,0 +1,11 @@
+{% if page_obj.paginator.num_pages > 1 %}
+  <nav aria-label="Pagination" class="shell mt-10 flex items-center justify-between border-t border-brand-900/15 pt-6">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="btn-secondary">&larr; Previous</a>
+    {% else %}<span></span>{% endif %}
+    <p class="text-sm text-brand-900/70">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</p>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="btn-secondary">Next &rarr;</a>
+    {% else %}<span></span>{% endif %}
+  </nav>
+{% endif %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+  <div class="section bg-brand-900">
+    <div class="shell">
+      <h1 class="heading-1 !text-white">{{ page.title }}</h1>
+      {% if page.intro %}<p class="prose-body mt-4 text-lg !text-white/75">{{ page.intro }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="shell section max-w-2xl">
+    {% if form.errors %}
+      <div role="alert" class="mb-6 rounded-md border border-error/40 bg-error/5 p-4 text-sm text-error">
+        Your message was not sent. Please correct the highlighted fields.
+      </div>
+    {% endif %}
+
+    <form action="{% pageurl page %}" method="POST" novalidate class="space-y-6">
+      {% csrf_token %}
+      {% for field in form %}
+        {% if field.name == "website" %}
+          <div aria-hidden="true" class="absolute left-[-9999px] h-px w-px overflow-hidden">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+          </div>
+        {% else %}
+          {% include "partials/form_field.html" %}
+        {% endif %}
+      {% endfor %}
+      <button type="submit" class="btn-primary">Send message</button>
+    </form>
+  </div>
+
+  {% include_block page.body %}
+{% endblock %}

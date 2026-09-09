@@ -1,0 +1,14 @@
+{
+  "name": "nurubank-assets",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i cms/static/css/source.css -o cms/static/css/app.css --minify",
+    "css:watch": "tailwindcss -i cms/static/css/source.css -o cms/static/css/app.css --watch",
+    "js": "cp node_modules/alpinejs/dist/cdn.min.js cms/static/js/alpine.js",
+    "build": "npm run css && npm run js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "alpinejs": "^3.14.9"
+  }
+}

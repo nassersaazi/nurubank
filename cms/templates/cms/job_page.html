@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+  <div class="section bg-brand-900">
+    <div class="shell max-w-3xl">
+      <a href="{{ page.get_parent.url }}" class="text-sm text-white/75 hover:text-white">&larr; {{ page.get_parent.title }}</a>
+      <h1 class="heading-1 mt-4 !text-white">{{ page.title }}</h1>
+      <p class="mt-3 text-sm text-white/75">
+        {{ page.location }} &middot; {{ page.get_employment_type_display }} &middot;
+        closes <time datetime="{{ page.closing_date|date:'Y-m-d' }}">{{ page.closing_date|date:"j F Y" }}</time>
+      </p>
+      {% if not page.is_open %}
+        <p role="status" class="mt-4 rounded-md border border-white/40 bg-white/10 p-4 text-sm text-white">
+          This vacancy closed on {{ page.closing_date|date:"j F Y" }} and is no longer accepting applications.
+        </p>
+      {% endif %}
+      <p class="prose-body mt-4 text-lg !text-white/75">{{ page.summary }}</p>
+    </div>
+  </div>
+
+  {% include_block page.body %}
+{% endblock %}

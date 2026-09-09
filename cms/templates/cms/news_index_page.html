@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="section bg-brand-900">
+    <div class="shell">
+      <h1 class="heading-1 !text-white">{{ page.title }}</h1>
+      {% if page.intro %}<p class="prose-body mt-4 text-lg !text-white/75">{{ page.intro }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="shell section">
+    {% if articles %}
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for article in articles %}{% include "partials/news_card.html" %}{% endfor %}
+      </ul>
+    {% else %}
+      <p class="prose-body">No articles have been published yet.</p>
+    {% endif %}
+  </div>
+
+  {% include "partials/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% load wagtailimages_tags %}
+<div class="shell section">
+  <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+    {% for item in value %}
+      <li>{% image item.image fill-500x500 class="h-full w-full rounded-md object-cover" alt=item.alt_text loading="lazy" %}</li>
+    {% endfor %}
+  </ul>
+</div>

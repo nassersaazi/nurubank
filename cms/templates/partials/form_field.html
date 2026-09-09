@@ -1,0 +1,10 @@
+<div class="space-y-1">
+  <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-brand-900">
+    {{ field.label }}{% if field.field.required %} <span class="text-brand-600" aria-hidden="true">*</span><span class="sr-only">(required)</span>{% endif %}
+  </label>
+  {% if field.help_text %}<p id="{{ field.auto_id }}_help" class="text-sm text-brand-900/70">{{ field.help_text }}</p>{% endif %}
+  {{ field }}
+  {% if field.errors %}
+    <p id="{{ field.auto_id }}_error" class="text-sm text-error">{{ field.errors|join:" " }}</p>
+  {% endif %}
+</div>

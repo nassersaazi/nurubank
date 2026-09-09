@@ -1,0 +1,11 @@
+{% load wagtailimages_tags %}
+<li class="flex flex-col rounded-lg border border-brand-900/15 bg-white p-6 transition hover:border-brand-600">
+  {% if product.icon_image %}
+    {% image product.icon_image fill-96x96 class="mb-4 h-12 w-12 rounded" alt="" %}
+  {% endif %}
+  <h3 class="font-display text-xl text-brand-900">
+    <a href="{{ product.url }}" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">{{ product.title }}</a>
+  </h3>
+  <p class="mt-2 flex-1 text-sm leading-relaxed text-brand-900/80">{{ product.summary }}</p>
+  <p class="mt-4 font-medium text-brand-600" aria-hidden="true">Learn more &rarr;</p>
+</li>

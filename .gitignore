@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+db.sqlite3
+/media/
+/staticfiles/
+node_modules/
+cms/static/css/app.css
+cms/static/js/alpine.js
+.venv/
+.pytest_cache/
+nurubank/settings/local.py

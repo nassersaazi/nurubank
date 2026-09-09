@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@source "../../templates/**/*.html";
+
+@theme {
+  /* Deutsche Bank's declared tokens -- the whole palette, nothing else.
+     Every lighter shade in this project is an alpha variant of these
+     (bg-brand-900/5, text-white/75, ...), so no other colour value exists. */
+  --color-brand-600: #0550d1; /* odyssey-blue-700: action blue, buttons, links */
+  --color-brand-700: #1e2a78; /* --color-primary:  deep blue, panels, focus    */
+  --color-brand-900: #16184e; /* --color-secondary: dark navy, grounds, text   */
+
+  --color-spring: #c9dd03;    /* --color-spring-green: one accent moment       */
+  --color-success: #088242;   /* --color-green: success state only             */
+
+  /* Not in the five. Kept because an error state must not be signalled by
+     shape alone, and none of the five reads as an error. DB's own red. */
+  --color-error: #e20505;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* Reusable primitives. Anything used in three or more templates lives here
+   instead of being repeated as a long utility string. */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-brand-600 px-5 py-2.5
+           font-medium text-white transition hover:bg-brand-700
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700
+           focus-visible:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-brand-600
+           px-5 py-2.5 font-medium text-brand-600 transition hover:bg-brand-900/5
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700
+           focus-visible:ring-offset-2;
+  }
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-14 sm:py-20;
+  }
+  .heading-1 {
+    @apply font-display text-4xl font-bold leading-tight tracking-tight
+           text-brand-900 sm:text-5xl;
+  }
+  .heading-2 {
+    @apply font-display text-3xl font-bold leading-tight tracking-tight
+           text-brand-900 sm:text-4xl;
+  }
+  .prose-body {
+    @apply max-w-prose text-base leading-relaxed text-brand-900/80;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,20 @@
+{% load wagtailimages_tags %}
+<div class="shell section">
+  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for card in value %}
+      <li class="flex flex-col overflow-hidden rounded-lg border border-brand-900/15 bg-white">
+        {% if card.image %}{% image card.image.image fill-640x360 class="h-44 w-full object-cover" alt=card.image.alt_text loading="lazy" %}{% endif %}
+        <div class="flex flex-1 flex-col p-5">
+          <h3 class="font-display text-xl text-brand-900">{{ card.title }}</h3>
+          {% if card.text %}<p class="mt-2 flex-1 text-sm leading-relaxed text-brand-900/80">{{ card.text }}</p>{% endif %}
+          {% if card.link.label %}
+            <a href="{% if card.link.page %}{{ card.link.page.url }}{% else %}{{ card.link.url }}{% endif %}"
+               class="mt-4 font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">
+              {{ card.link.label }} <span aria-hidden="true">&rarr;</span>
+            </a>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

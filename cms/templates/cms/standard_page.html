@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+  <div class="section bg-brand-900">
+    <div class="shell">
+      <h1 class="heading-1 !text-white">{{ page.title }}</h1>
+      {% if page.intro %}<p class="prose-body mt-4 text-lg !text-white/75">{{ page.intro }}</p>{% endif %}
+    </div>
+  </div>
+
+  {% if page.hero_image %}
+    <div class="shell -mt-8">
+      {% image page.hero_image fill-1600x600 class="w-full rounded-lg shadow-sm" alt="" %}
+    </div>
+  {% endif %}
+
+  {% include_block page.body %}
+{% endblock %}

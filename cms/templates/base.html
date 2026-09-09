@@ -1,0 +1,25 @@
+{% load static wagtailcore_tags wagtailuserbar %}<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{% if page %}{{ page.seo_title|default:page.title }}{% else %}Welcome{% endif %}{% endblock %} &mdash; Nuru Microfinance Bank</title>
+    <meta name="description" content="{% block meta_description %}{% if page %}{{ page.search_description }}{% endif %}{% endblock %}" />
+    <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+    <script defer src="{% static 'js/site.js' %}"></script>
+    <script defer src="{% static 'js/alpine.js' %}"></script>
+  </head>
+  <body class="flex min-h-full flex-col bg-white font-sans text-brand-900 antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
+      >Skip to main content</a
+    >
+    {% wagtailuserbar %}
+    {% include "partials/demo_banner.html" %}
+    {% include "partials/header.html" %}
+    <main id="main" class="flex-1">{% block content %}{% endblock %}</main>
+    {% include "partials/footer.html" %}
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

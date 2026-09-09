@@ -1,0 +1,82 @@
+{% load wagtailsettings_tags %}
+{% get_settings use_default_site=True %}
+{% with nav=settings.cms.NavigationSettings %}
+<div class="hidden border-b border-white/10 bg-brand-900 text-white/75 lg:block">
+  <div class="shell flex justify-end gap-6 py-2 text-sm">
+    {% for item in nav.utility_nav %}
+      <a href="{% if item.value.page %}{{ item.value.page.url }}{% else %}{{ item.value.url }}{% endif %}"
+         class="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{{ item.value.label }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<header x-data="{ mobileOpen: false }" class="sticky top-0 z-40 border-b border-white/15 bg-brand-900">
+  <div class="shell flex items-center justify-between gap-6 py-4">
+    <a href="/" class="font-display text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+      Nuru <span class="font-normal text-white/75">Microfinance Bank</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {% for item in nav.primary_nav %}
+          {% with children=item.value.children %}
+            <li class="relative" {% if children %}x-data="{ open: false }" @keydown.escape="open = false; $refs.trigger.focus()" @mouseenter="open = true" @mouseleave="open = false"{% endif %}>
+              {% if children %}
+                <button type="button" x-ref="trigger" @click="open = !open"
+                        :aria-expanded="open ? 'true' : 'false'"
+                        aria-expanded="false"
+                        aria-controls="submenu-{{ forloop.counter }}"
+                        class="flex items-center gap-1 rounded px-3 py-2 font-medium text-white hover:text-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  {{ item.value.label }} <span aria-hidden="true">&#9662;</span>
+                </button>
+                <ul id="submenu-{{ forloop.counter }}" x-show="open" x-cloak
+                    class="absolute left-0 top-full z-50 min-w-56 rounded-md border border-brand-900/15 bg-white py-2 shadow-lg">
+                  {% for child in children %}
+                    <li>
+                      <a href="{% if child.page %}{{ child.page.url }}{% else %}{{ child.url }}{% endif %}"
+                         class="block px-4 py-2 text-sm text-brand-900/80 hover:bg-brand-900/5 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">{{ child.label }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <a href="{% if item.value.page %}{{ item.value.page.url }}{% else %}{{ item.value.url }}{% endif %}"
+                   class="block rounded px-3 py-2 font-medium text-white hover:text-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{{ item.value.label }}</a>
+              {% endif %}
+            </li>
+          {% endwith %}
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <button type="button" @click="mobileOpen = !mobileOpen"
+            :aria-expanded="mobileOpen ? 'true' : 'false'"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            class="rounded border border-white/30 px-3 py-2 text-white lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+      <span class="sr-only">Toggle navigation</span><span aria-hidden="true">&#9776;</span>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Primary (mobile)" x-show="mobileOpen" x-cloak class="border-t border-white/15 lg:hidden">
+    <ul class="shell space-y-1 py-4">
+      {% for item in nav.primary_nav %}
+        <li>
+          {% if item.value.page or item.value.url %}
+            <a href="{% if item.value.page %}{{ item.value.page.url }}{% else %}{{ item.value.url }}{% endif %}"
+               class="block py-2 font-medium text-white">{{ item.value.label }}</a>
+          {% else %}
+            <span class="block py-2 font-medium text-white/75">{{ item.value.label }}</span>
+          {% endif %}
+          {% if item.value.children %}
+            <ul class="ml-4 space-y-1 border-l border-white/20 pl-4">
+              {% for child in item.value.children %}
+                <li><a href="{% if child.page %}{{ child.page.url }}{% else %}{{ child.url }}{% endif %}" class="block py-1.5 text-sm text-white/75">{{ child.label }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+{% endwith %}
