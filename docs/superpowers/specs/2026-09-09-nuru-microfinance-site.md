@@ -128,22 +128,23 @@ support, for ~30 lines of blocks.
 
 ### 6.1 Brand
 
-Deutsche Bank's declared design tokens, and nothing else. Five colours:
+Deutsche Bank's declared design tokens, and nothing else. Four colours:
 
 | Token | DB name | Role here |
 |---|---|---|
 | `#1e2a78` | `--color-primary` | deep blue: panels, focus ring, hover |
 | `#16184e` | `--color-secondary` | dark navy: header, hero, footer, body text |
 | `#0550d1` | `--color-odyssey-blue-700` | action blue: buttons, links |
-| `#c9dd03` | `--color-spring-green` | one accent band, used once |
 | `#088242` | `--color-green` | success state only |
 
-Plus white. **Every lighter shade is an alpha variant of those five**
+Plus white. `#c9dd03` (`--color-spring-green`) was tried as a single accent
+band and dropped: at that size it reads as chartreuse yellow, not as a brand
+accent. **Every lighter shade is an alpha variant of those four**
 (`bg-brand-900/5`, `text-white/75`, `border-brand-900/15`) rather than a new
-hex, so the compiled stylesheet contains six colour values and no more —
+hex, so the compiled stylesheet contains five colour values and no more —
 verifiable with `grep -oE '#[0-9a-f]{6}' cms/static/css/app.css | sort -u`.
 
-The sixth is `#e20505` (DB's `--color-red`), kept for form errors: none of the
+The fifth is `#e20505` (DB's `--color-red`), kept for form errors: none of the
 five reads as an error, and signalling one by shape alone fails WCAG 1.4.1.
 
 Two earlier attempts got this wrong and are worth recording as a method note:
@@ -167,7 +168,6 @@ Tailwind v4, CSS-first in `cms/static/css/source.css` via `@theme`. No
 | `--color-brand-600` | `#0550d1` |
 | `--color-brand-700` | `#1e2a78` |
 | `--color-brand-900` | `#16184e` |
-| `--color-spring` | `#c9dd03` |
 | `--color-success` | `#088242` |
 | `--color-error` | `#e20505` |
 | `--font-sans` / `--font-display` | Inter, system stack |
@@ -178,7 +178,6 @@ Measured contrast, all AA at body size:
 |---|---|
 | white on `brand-900` (header, hero, footer) | 16.47:1 |
 | `brand-700` on white / white on `brand-700` (hover) | 12.67:1 |
-| `brand-900` on `spring` (stats band) | 10.85:1 |
 | `brand-600` on white / white on `brand-600` | 6.83:1 |
 | `error` on white | 4.93:1 |
 | `success` on white / white on `success` | 4.90:1 |

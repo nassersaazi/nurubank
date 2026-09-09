@@ -10,7 +10,6 @@
   --color-brand-700: #1e2a78; /* --color-primary:  deep blue, panels, focus    */
   --color-brand-900: #16184e; /* --color-secondary: dark navy, grounds, text   */
 
-  --color-spring: #c9dd03;    /* --color-spring-green: one accent moment       */
   --color-success: #088242;   /* --color-green: success state only             */
 
   /* Not in the five. Kept because an error state must not be signalled by
