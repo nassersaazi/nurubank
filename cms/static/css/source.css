@@ -3,17 +3,19 @@
 @source "../../templates/**/*.html";
 
 @theme {
-  /* Deutsche Bank's declared tokens -- the whole palette, nothing else.
-     Every lighter shade in this project is an alpha variant of these
-     (bg-brand-900/5, text-white/75, ...), so no other colour value exists. */
-  --color-brand-600: #0550d1; /* odyssey-blue-700: action blue, buttons, links */
-  --color-brand-700: #1e2a78; /* --color-primary:  deep blue, panels, focus    */
-  --color-brand-900: #16184e; /* --color-secondary: dark navy, grounds, text   */
+  /* Africa Islamic Finance -- taken from the logo (cms/static/img/logo.svg).
+     The mark is exactly two colours: green #068b45 and gold #f5c22e.
+     #068b45 measures 4.39:1 on white, just under AA, so it is used for fills
+     and never for text; the text greens below are that same hue darkened. */
+  --color-brand-500: #068b45; /* logo green: fills, graphics, image placeholders */
+  --color-brand-600: #046431; /* links, buttons                        7.31:1   */
+  --color-brand-700: #035028; /* hover, focus ring                     9.62:1   */
+  --color-brand-900: #023e1f; /* grounds, headings, body text         12.27:1   */
 
-  --color-success: #088242;   /* --color-green: success state only             */
+  --color-gold: #f5c22e;      /* logo gold: CTA buttons, accents. Never text
+                                 on white (1.66:1) -- dark green sits on it.   */
 
-  /* Not in the five. Kept because an error state must not be signalled by
-     shape alone, and none of the five reads as an error. DB's own red. */
+  /* Not from the logo. An error state must not be signalled by shape alone. */
   --color-error: #e20505;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -22,6 +24,42 @@
 
 [x-cloak] {
   display: none !important;
+}
+
+/* Every browser-chrome default is blue: the focus ring, the selection
+   highlight, checkbox/radio ticks, the caret, the mobile tap highlight, and
+   unstyled links in editor rich text. None of that comes from our stylesheet,
+   so none of it was caught by auditing our own colours -- these rules are what
+   actually removes blue from the site. */
+:root {
+  accent-color: var(--color-brand-600);
+  caret-color: var(--color-brand-700);
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--color-brand-600) 25%, transparent);
+}
+
+::selection {
+  background: var(--color-brand-600);
+  color: #fff;
+}
+
+/* Elements that set their own ring override this; everything else, including
+   anything an editor adds, falls back to green rather than Chrome blue. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-700);
+  outline-offset: 2px;
+}
+
+/* Rich text is editor-authored, so links here have no utility classes and
+   would render as default blue (and purple once visited). */
+.prose-body a,
+.rich-text a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-body a:hover,
+.rich-text a:hover {
+  color: var(--color-brand-700);
 }
 
 /* Reusable primitives. Anything used in three or more templates lives here

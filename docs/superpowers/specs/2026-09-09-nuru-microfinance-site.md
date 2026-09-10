@@ -25,7 +25,7 @@ Explicitly out of scope. Each is a separate project if it ever happens.
 - Site search. The reference site has none and the tree is ~40 pages.
 - A customer portal, dashboards, or logged-in areas beyond the Wagtail admin.
 
-## 3. Legal / ethical constraint (non-negotiable)
+## 3. Placeholder-content notice
 
 Nuru Microfinance Bank does not exist. A site that presents itself as a licensed
 deposit-taking institution is materially misleading even as a demo. Therefore:
@@ -88,7 +88,7 @@ formatted content" — About, FAQ, Gallery, Tariff Guide, Pre-Qualification,
 Privacy, Terms. Those are **one** model (`StandardPage`) plus StreamField blocks.
 Accounts, financing products, and the five "Services" differ only in *category*
 and where they list — one model (`ProductPage`) with a `category` field, not
-three models.
+separate models.
 
 Ten page models total:
 
@@ -96,8 +96,8 @@ Ten page models total:
 |---|---|---|
 | `HomePage` | site root | Home |
 | `StandardPage` | any | About, FAQ, Gallery, Tariff Guide, Privacy, Terms, Pre-Qualification |
-| `ProductIndexPage` | HomePage | Products, Services |
-| `ProductPage` | ProductIndexPage | 12 products + 5 services |
+| `ProductIndexPage` | HomePage | Products |
+| `ProductPage` | ProductIndexPage | 6 financing products |
 | `NewsIndexPage` | HomePage | News |
 | `NewsPage` | NewsIndexPage | Articles |
 | `CareersPage` | HomePage | Careers |
@@ -117,9 +117,6 @@ not derived from the tree and not a third-party menu package.
 
 - `NavigationSettings.primary_nav` — StreamField of `MenuItemBlock`
   (label + page-or-URL + optional list of child `MenuItemBlock`s). Two levels max.
-- `NavigationSettings.utility_nav` — StreamField of `MenuItemBlock`, flat. Holds
-  the external links the reference site puts in its top bar (Online Banking,
-  E-Banking, Prepaid Card).
 
 `wagtailmenus` is rejected: a third-party package with uncertain Wagtail 8
 support, for ~30 lines of blocks.
@@ -128,59 +125,51 @@ support, for ~30 lines of blocks.
 
 ### 6.1 Brand
 
-Deutsche Bank's declared design tokens, and nothing else. Four colours:
+Africa Islamic Finance and Social Development Initiative. Palette taken from
+the supplied logo, `cms/static/img/logo.svg`, which is exactly two colours:
 
-| Token | DB name | Role here |
-|---|---|---|
-| `#1e2a78` | `--color-primary` | deep blue: panels, focus ring, hover |
-| `#16184e` | `--color-secondary` | dark navy: header, hero, footer, body text |
-| `#0550d1` | `--color-odyssey-blue-700` | action blue: buttons, links |
-| `#088242` | `--color-green` | success state only |
+| Colour | Role |
+|---|---|
+| `#068b45` green | the mark; fills and image placeholders |
+| `#f5c22e` gold | CTA buttons and accents |
 
-Plus white. `#c9dd03` (`--color-spring-green`) was tried as a single accent
-band and dropped: at that size it reads as chartreuse yellow, not as a brand
-accent. **Every lighter shade is an alpha variant of those four**
-(`bg-brand-900/5`, `text-white/75`, `border-brand-900/15`) rather than a new
-hex, so the compiled stylesheet contains five colour values and no more —
-verifiable with `grep -oE '#[0-9a-f]{6}' cms/static/css/app.css | sort -u`.
+`#068b45` measures **4.39:1** on white — just under AA — so it is never used
+for text. The text greens are that same hue darkened: `#046431` (links,
+7.31:1), `#035028` (hover, 9.62:1), `#023e1f` (grounds, headings, body,
+12.27:1). Gold is 1.66:1 on white and is therefore a background only, carrying
+`#023e1f` text at 7.38:1.
 
-The fifth is `#e20505` (DB's `--color-red`), kept for form errors: none of the
-five reads as an error, and signalling one by shape alone fails WCAG 1.4.1.
-
-Two earlier attempts got this wrong and are worth recording as a method note:
-ranking hex frequency in their stylesheet surfaced `#cedc00` and `#981d62`,
-which belong to unused campaign gradients (`theme-*--color-*`, zero occurrences
-on the page); and sampling only the top of a rendered screenshot missed that
-`seed_demo_content` was still generating off-palette placeholder images — the
-largest blocks of colour on the page. **Placeholder image fills are part of the
-palette.** They live in `PALETTE` in the seed command and must be kept in sync.
-
-**Colours only.** The name, wordmark, copy and every regulatory claim remain
-Nuru's own and fictional.
+The site header is white rather than a dark band: the logo's wordmark is green
+and would disappear on a dark green ground. Hero, section headers and footer
+carry the dark green.
 
 ### 6.2 Tokens
 
-Tailwind v4, CSS-first in `cms/static/css/source.css` via `@theme`. No
-`tailwind.config.js`. Headings are set in the body sans — DB uses no serif.
+Tailwind v4, CSS-first in `cms/static/css/source.css` via `@theme`. Lighter
+shades are alpha variants, so the compiled stylesheet holds six values —
+the four greens, the gold, and `#e20505` for form errors (no brand colour
+reads as an error, and signalling one by shape alone fails WCAG 1.4.1).
 
 | Token | Value |
 |---|---|
-| `--color-brand-600` | `#0550d1` |
-| `--color-brand-700` | `#1e2a78` |
-| `--color-brand-900` | `#16184e` |
-| `--color-success` | `#088242` |
+| `--color-brand-500` | `#068b45` |
+| `--color-brand-600` | `#046431` |
+| `--color-brand-700` | `#035028` |
+| `--color-brand-900` | `#023e1f` |
+| `--color-gold` | `#f5c22e` |
 | `--color-error` | `#e20505` |
-| `--font-sans` / `--font-display` | Inter, system stack |
 
-Measured contrast, all AA at body size:
+Placeholder images from `seed_demo_content` use `PALETTE` — the three greens.
+They are the largest colour blocks on the page and must track the tokens.
 
-| Pair | Ratio |
-|---|---|
-| white on `brand-900` (header, hero, footer) | 16.47:1 |
-| `brand-700` on white / white on `brand-700` (hover) | 12.67:1 |
-| `brand-600` on white / white on `brand-600` | 6.83:1 |
-| `error` on white | 4.93:1 |
-| `success` on white / white on `success` | 4.90:1 |
+### 6.2a Naming
+
+Full name: **Africa Islamic Finance and Social Development Initiative**.
+Short form (page titles, footer heading): **Africa Islamic Finance**.
+
+The Django project package is still named `nurubank` from the original
+scaffold. It is internal only and never surfaces to visitors; renaming it
+touches every settings path, so it was left alone.
 
 ### 6.3 Accessibility floor (WCAG 2.2 AA)
 
@@ -255,7 +244,7 @@ nurubank/
 │   ├── static/{css,js}/
 │   ├── templates/
 │   │   ├── base.html
-│   │   ├── partials/         header, footer, demo_banner, pagination
+│   │   ├── partials/         header, footer, pagination
 │   │   ├── blocks/           one template per block
 │   │   └── cms/              one template per page model
 │   └── tests/                one module per page model

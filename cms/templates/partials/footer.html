@@ -2,12 +2,14 @@
 {% get_settings use_default_site=True %}
 {% with f=settings.cms.FooterSettings %}
 <footer class="mt-auto bg-brand-900 text-white">
-  <div class="shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="shell grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-10 py-14">
     <div>
-      <p class="font-display text-lg text-white">Nuru <span class="text-white/75">Microfinance Bank</span></p>
+      <p class="font-display text-lg font-bold tracking-tight text-white">Africa Islamic Finance</p>
+      <p class="text-sm text-white/75">and Social Development Initiative</p>
       <p class="mt-3 text-sm leading-relaxed text-white/75">{{ f.about_text }}</p>
     </div>
 
+    {% if f.column_one_links %}
     <div>
       <h2 class="font-display text-base text-white">{{ f.column_one_heading }}</h2>
       <ul class="mt-3 space-y-2 text-sm">
@@ -17,6 +19,9 @@
       </ul>
     </div>
 
+    {% endif %}
+
+    {% if f.column_two_links %}
     <div>
       <h2 class="font-display text-base text-white">{{ f.column_two_heading }}</h2>
       <ul class="mt-3 space-y-2 text-sm">
@@ -25,6 +30,8 @@
         {% endfor %}
       </ul>
     </div>
+
+    {% endif %}
 
     <div>
       <h2 class="font-display text-base text-white">Head office</h2>
@@ -45,7 +52,7 @@
 
   <div class="border-t border-white/10">
     <div class="shell flex flex-col gap-3 py-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; {% now "Y" %} Nuru Microfinance Bank. A fictional institution; this is a demonstration site and nothing here is a financial offer.</p>
+      <p>&copy; {% now "Y" %} Africa Islamic Finance and Social Development Initiative.</p>
       <ul class="flex gap-4">
         {% for link in f.legal_links %}
           <li><a href="{% if link.value.page %}{{ link.value.page.url }}{% else %}{{ link.value.url }}{% endif %}" class="hover:text-white">{{ link.value.label }}</a></li>

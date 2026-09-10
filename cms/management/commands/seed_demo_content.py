@@ -40,14 +40,6 @@ LOREM = (
 LOREM_SHORT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 LOREM_HTML = f"<p>{LOREM}</p><p>{LOREM}</p>"
 
-ACCOUNTS = [
-    "Prime Account",
-    "Savings Account",
-    "Expat Account",
-    "Youth Account",
-    "Business Account",
-    "Group Savings Account",
-]
 FINANCING = [
     "Asset Financing",
     "SME Financing",
@@ -55,13 +47,6 @@ FINANCING = [
     "School Fees Financing",
     "Home Improvement Financing",
     "Emergency Financing",
-]
-SERVICES = [
-    "School Pay",
-    "Mobile Banking",
-    "Online Banking",
-    "Agency Banking",
-    "Prepaid Cards",
 ]
 STANDARD_PAGES = [
     ("About Us", "about"),
@@ -89,7 +74,7 @@ JOBS = [
 # Placeholder image fills, drawn from the same Deutsche Bank blues as the
 # design tokens. These are the most visible colour on the page -- they must
 # not drift from the palette.
-PALETTE = ["#16184e", "#1e2a78", "#0550d1"]  # the palette, nothing else
+PALETTE = ["#023e1f", "#046431", "#068b45"]  # logo greens, nothing else
 
 
 class Command(BaseCommand):
@@ -117,14 +102,13 @@ class Command(BaseCommand):
 
         home = self._home(root, site)
         products = self._products(home)
-        services = self._services(home)
         news = self._news(home)
         careers = self._careers(home)
         branches = self._branches(home)
         contact = self._contact(home)
         standard = self._standard_pages(home)
         self._hero(home)
-        self._settings(products, services, news, careers, branches, contact, standard)
+        self._settings(products, news, careers, branches, contact, standard)
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -174,7 +158,7 @@ class Command(BaseCommand):
 
     def _home(self, root, site):
         home = HomePage(
-            title="Nuru Microfinance Bank",
+            title="Africa Islamic Finance and Social Development Initiative",
             slug="home",
             intro=f"<p>{LOREM_SHORT}</p>",
             body=[
@@ -235,7 +219,7 @@ class Command(BaseCommand):
         home.save()
         home.save_revision().publish()
 
-    def _product_index(self, home, title, slug, entries, category, offset):
+    def _product_index(self, home, title, slug, entries, offset):
         index = self._publish(
             home, ProductIndexPage(title=title, slug=slug, intro=LOREM_SHORT)
         )
@@ -245,7 +229,6 @@ class Command(BaseCommand):
                 ProductPage(
                     title=name,
                     slug=name.lower().replace(" ", "-"),
-                    category=category if isinstance(category, str) else category(i),
                     summary=LOREM_SHORT,
                     icon_image=self._image(name, offset + i, size=(256, 256)),
                     key_features=[
@@ -258,19 +241,8 @@ class Command(BaseCommand):
         return index
 
     def _products(self, home):
-        entries = ACCOUNTS + FINANCING
         return self._product_index(
-            home,
-            "Products",
-            "products",
-            entries,
-            lambda i: "accounts" if i < len(ACCOUNTS) else "financing",
-            offset=10,
-        )
-
-    def _services(self, home):
-        return self._product_index(
-            home, "Services", "services", SERVICES, "services", offset=40
+            home, "Products", "products", FINANCING, offset=10
         )
 
     def _news(self, home):
@@ -405,7 +377,7 @@ class Command(BaseCommand):
     # --- settings -------------------------------------------------------
 
     def _settings(
-        self, products, services, news, careers, branches, contact, standard
+        self, products, news, careers, branches, contact, standard
     ):
         def item(label, page=None, url="", children=()):
             return {
@@ -429,32 +401,9 @@ class Command(BaseCommand):
             primary_nav=[
                 item("About Us", standard["about"]),
                 item("Products", products),
-                item(
-                    "Services",
-                    services,
-                    children=[
-                        (s.title, s, "")
-                        for s in services.get_children().live().specific()
-                    ],
-                ),
-                item(
-                    "More Info",
-                    children=[
-                        ("News", news, ""),
-                        ("Branches", branches, ""),
-                        ("Gallery", standard["gallery"], ""),
-                        ("FAQ", standard["faq"], ""),
-                        ("Careers", careers, ""),
-                        ("Tariff Guide", standard["tariff-guide"], ""),
-                        ("Pre-Qualification", standard["pre-qualification"], ""),
-                    ],
-                ),
+                item("News", news),
+                item("Careers", careers),
                 item("Contact Us", contact),
-            ],
-            utility_nav=[
-                item("Online Banking", url="#"),
-                item("Mobile Banking", url="#"),
-                item("Prepaid Cards", url="#"),
             ],
         )
 
@@ -474,14 +423,8 @@ class Command(BaseCommand):
             address="Plot 1 Lorem Road, Ipsum Business Park",
             phone="+256 000 000 000",
             email="hello@example.test",
-            column_one_heading="Accounts",
-            column_one_links=[
-                link(p.title, p) for p in product_pages if p.category == "accounts"
-            ],
-            column_two_heading="Financing",
-            column_two_links=[
-                link(p.title, p) for p in product_pages if p.category == "financing"
-            ],
+            column_one_heading="Financing",
+            column_one_links=[link(p.title, p) for p in product_pages],
             socials=[
                 link("Facebook", url="#"),
                 link("X", url="#"),

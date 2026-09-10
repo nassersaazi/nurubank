@@ -8,16 +8,13 @@
     </div>
   </div>
 
-  {% for value, label, items in categories %}
-    {% if items %}
-      <section class="section" aria-labelledby="cat-{{ value }}">
-        <div class="shell">
-          <h2 id="cat-{{ value }}" class="heading-2">{{ label }}</h2>
-          <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {% for product in items %}{% include "partials/product_card.html" %}{% endfor %}
-          </ul>
-        </div>
-      </section>
+  <div class="shell section">
+    {% if products %}
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for product in products %}{% include "partials/product_card.html" %}{% endfor %}
+      </ul>
+    {% else %}
+      <p class="prose-body">Nothing has been published here yet.</p>
     {% endif %}
-  {% endfor %}
+  </div>
 {% endblock %}

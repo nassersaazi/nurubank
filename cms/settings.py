@@ -13,13 +13,7 @@ class NavigationSettings(BaseGenericSetting):
         blank=True,
         help_text="Main navigation. Items may have one level of dropdown children.",
     )
-    utility_nav = StreamField(
-        [("item", MenuItemBlock())],
-        blank=True,
-        help_text="Small links in the top bar. Dropdown children are ignored here.",
-    )
-
-    panels = [FieldPanel("primary_nav"), FieldPanel("utility_nav")]
+    panels = [FieldPanel("primary_nav")]
 
     class Meta:
         verbose_name = "Navigation"

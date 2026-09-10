@@ -41,4 +41,4 @@ class StandardPageTests(WagtailPageTestCase):
 
     def test_page_title_element_includes_the_brand(self):
         response = self.client.get(self.page.url)
-        self.assertContains(response, "Nuru Microfinance Bank</title>")
+        self.assertContains(response, "Africa Islamic Finance</title>")

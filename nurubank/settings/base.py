@@ -1,4 +1,4 @@
-"""Base settings for the Nuru Microfinance Bank site."""
+"""Base settings for the Africa Islamic Finance site."""
 
 import os
 from pathlib import Path
@@ -114,7 +114,7 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 10_000
 
 # Wagtail
 
-WAGTAIL_SITE_NAME = "Nuru Microfinance Bank"
+WAGTAIL_SITE_NAME = "Africa Islamic Finance"
 
 WAGTAILIMAGES_IMAGE_MODEL = "cms.CustomImage"
 WAGTAILDOCS_DOCUMENT_MODEL = "cms.CustomDocument"

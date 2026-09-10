@@ -34,17 +34,6 @@ class ChromeTests(TestCase):
                     },
                 },
             ],
-            utility_nav=[
-                {
-                    "type": "item",
-                    "value": {
-                        "label": "Online Banking",
-                        "page": None,
-                        "url": "https://example.test/ib",
-                        "children": [],
-                    },
-                }
-            ],
         )
         FooterSettings.objects.create(
             about_text="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
@@ -65,9 +54,6 @@ class ChromeTests(TestCase):
         self.assertContains(self.response, "aria-expanded")
         self.assertContains(self.response, 'aria-controls="submenu-')
 
-    def test_utility_nav_is_rendered(self):
-        self.assertContains(self.response, "https://example.test/ib")
-
     def test_nav_is_wrapped_in_a_labelled_landmark(self):
         self.assertContains(self.response, 'aria-label="Primary"')
 
@@ -76,5 +62,7 @@ class ChromeTests(TestCase):
         self.assertContains(self.response, "+256 000 000 000")
         self.assertContains(self.response, "hello@example.test")
 
-    def test_footer_still_carries_the_demo_disclaimer(self):
-        self.assertContains(self.response, "fictional institution")
+    def test_footer_names_the_organisation_in_full(self):
+        self.assertContains(
+            self.response, "Africa Islamic Finance and Social Development Initiative"
+        )

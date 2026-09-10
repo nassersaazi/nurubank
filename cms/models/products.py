@@ -9,25 +9,12 @@ from cms.blocks import ContentStreamBlock
 
 
 class ProductPage(Page):
-    """One product, financing option, or digital service.
-
-    ponytail: accounts, financing and services differ only in which heading
-    they list under. That is a field, not three page models.
-    """
-
-    CATEGORY_CHOICES = [
-        ("accounts", "Accounts"),
-        ("financing", "Financing"),
-        ("services", "Digital services"),
-    ]
+    """One financing product."""
 
     template = "cms/product_page.html"
     parent_page_types = ["cms.ProductIndexPage"]
     subpage_types = []
 
-    category = models.CharField(
-        max_length=20, choices=CATEGORY_CHOICES, default="accounts"
-    )
     summary = models.TextField(
         max_length=400, help_text="One or two sentences for listings."
     )
@@ -46,7 +33,6 @@ class ProductPage(Page):
     body = StreamField(ContentStreamBlock(), blank=True)
 
     content_panels = Page.content_panels + [
-        FieldPanel("category"),
         FieldPanel("summary"),
         FieldPanel("icon_image"),
         FieldPanel("key_features"),
@@ -56,7 +42,6 @@ class ProductPage(Page):
     search_fields = Page.search_fields + [
         index.SearchField("summary"),
         index.SearchField("body"),
-        index.FilterField("category"),
     ]
 
     class Meta:
@@ -74,12 +59,7 @@ class ProductIndexPage(Page):
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
-        products = ProductPage.objects.child_of(self).live().order_by("path")
-        context["products"] = products
-        context["categories"] = [
-            (value, label, [p for p in products if p.category == value])
-            for value, label in ProductPage.CATEGORY_CHOICES
-        ]
+        context["products"] = ProductPage.objects.child_of(self).live().order_by("path")
         return context
 
     class Meta:

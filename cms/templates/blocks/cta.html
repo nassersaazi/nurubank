@@ -1,10 +1,14 @@
 {% with link=value.link %}
-<div class="section bg-brand-900 text-white">
+{% comment %}
+A light tint, not brand-900: this block often sits directly above the footer,
+and two dark green bands in a row read as one element.
+{% endcomment %}
+<div class="section border-b border-brand-900/10 bg-brand-900/5 text-brand-900">
   <div class="shell text-center">
-    <h2 class="font-display text-3xl sm:text-4xl">{{ value.heading }}</h2>
-    {% if value.text %}<p class="mx-auto mt-3 max-w-prose text-white">{{ value.text }}</p>{% endif %}
+    <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">{{ value.heading }}</h2>
+    {% if value.text %}<p class="mx-auto mt-3 max-w-prose text-brand-900/80">{{ value.text }}</p>{% endif %}
     <a href="{% if link.page %}{{ link.page.url }}{% else %}{{ link.url }}{% endif %}"
-       class="btn-primary mt-6 bg-brand-600 text-white hover:bg-brand-700">{{ link.label }}</a>
+       class="btn-primary mt-6">{{ link.label }}</a>
   </div>
 </div>
 {% endwith %}

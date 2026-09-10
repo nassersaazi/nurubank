@@ -1,19 +1,10 @@
-{% load wagtailsettings_tags %}
+{% load static wagtailsettings_tags %}
 {% get_settings use_default_site=True %}
 {% with nav=settings.cms.NavigationSettings %}
-<div class="hidden border-b border-white/10 bg-brand-900 text-white/75 lg:block">
-  <div class="shell flex justify-end gap-6 py-2 text-sm">
-    {% for item in nav.utility_nav %}
-      <a href="{% if item.value.page %}{{ item.value.page.url }}{% else %}{{ item.value.url }}{% endif %}"
-         class="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{{ item.value.label }}</a>
-    {% endfor %}
-  </div>
-</div>
-
-<header x-data="{ mobileOpen: false }" class="sticky top-0 z-40 border-b border-white/15 bg-brand-900">
+<header x-data="{ mobileOpen: false }" class="sticky top-0 z-40 border-b border-brand-900/15 bg-white">
   <div class="shell flex items-center justify-between gap-6 py-4">
-    <a href="/" class="font-display text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-      Nuru <span class="font-normal text-white/75">Microfinance Bank</span>
+    <a href="/" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">
+      <img src="{% static 'img/logo.svg' %}" alt="Africa Islamic Finance and Social Development Initiative" class="h-14 w-auto sm:h-16" />
     </a>
 
     <nav aria-label="Primary" class="hidden lg:block">
@@ -26,7 +17,7 @@
                         :aria-expanded="open ? 'true' : 'false'"
                         aria-expanded="false"
                         aria-controls="submenu-{{ forloop.counter }}"
-                        class="flex items-center gap-1 rounded px-3 py-2 font-medium text-white hover:text-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        class="flex items-center gap-1 rounded px-3 py-2 font-medium text-brand-900 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                   {{ item.value.label }} <span aria-hidden="true">&#9662;</span>
                 </button>
                 <ul id="submenu-{{ forloop.counter }}" x-show="open" x-cloak
@@ -40,7 +31,7 @@
                 </ul>
               {% else %}
                 <a href="{% if item.value.page %}{{ item.value.page.url }}{% else %}{{ item.value.url }}{% endif %}"
-                   class="block rounded px-3 py-2 font-medium text-white hover:text-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{{ item.value.label }}</a>
+                   class="block rounded px-3 py-2 font-medium text-brand-900 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{{ item.value.label }}</a>
               {% endif %}
             </li>
           {% endwith %}
@@ -52,25 +43,25 @@
             :aria-expanded="mobileOpen ? 'true' : 'false'"
             aria-expanded="false"
             aria-controls="mobile-nav"
-            class="rounded border border-white/30 px-3 py-2 text-white lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            class="rounded border border-brand-900/20 px-3 py-2 text-brand-900 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
       <span class="sr-only">Toggle navigation</span><span aria-hidden="true">&#9776;</span>
     </button>
   </div>
 
-  <nav id="mobile-nav" aria-label="Primary (mobile)" x-show="mobileOpen" x-cloak class="border-t border-white/15 lg:hidden">
+  <nav id="mobile-nav" aria-label="Primary (mobile)" x-show="mobileOpen" x-cloak class="border-t border-brand-900/15 lg:hidden">
     <ul class="shell space-y-1 py-4">
       {% for item in nav.primary_nav %}
         <li>
           {% if item.value.page or item.value.url %}
             <a href="{% if item.value.page %}{{ item.value.page.url }}{% else %}{{ item.value.url }}{% endif %}"
-               class="block py-2 font-medium text-white">{{ item.value.label }}</a>
+               class="block py-2 font-medium text-brand-900">{{ item.value.label }}</a>
           {% else %}
-            <span class="block py-2 font-medium text-white/75">{{ item.value.label }}</span>
+            <span class="block py-2 font-medium text-brand-900/70">{{ item.value.label }}</span>
           {% endif %}
           {% if item.value.children %}
-            <ul class="ml-4 space-y-1 border-l border-white/20 pl-4">
+            <ul class="ml-4 space-y-1 border-l border-brand-900/15 pl-4">
               {% for child in item.value.children %}
-                <li><a href="{% if child.page %}{{ child.page.url }}{% else %}{{ child.url }}{% endif %}" class="block py-1.5 text-sm text-white/75">{{ child.label }}</a></li>
+                <li><a href="{% if child.page %}{{ child.page.url }}{% else %}{{ child.url }}{% endif %}" class="block py-1.5 text-sm text-brand-900/70">{{ child.label }}</a></li>
               {% endfor %}
             </ul>
           {% endif %}

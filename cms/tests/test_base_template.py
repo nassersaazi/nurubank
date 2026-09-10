@@ -20,6 +20,3 @@ class BaseTemplateTests(TestCase):
     def test_loads_no_third_party_script_or_stylesheet(self):
         self.assertNotIn('src="http', self.html)
         self.assertNotIn('href="http', self.html)
-
-    def test_renders_the_demo_disclaimer(self):
-        self.assertIn("fictional institution", self.html)

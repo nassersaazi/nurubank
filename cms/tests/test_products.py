@@ -13,15 +13,14 @@ class ProductTests(WagtailPageTestCase):
         self.home.add_child(instance=self.index)
         self.index.save_revision().publish()
 
-        self.account = self._add("Prime Account", "prime-account", "accounts")
-        self.loan = self._add("SME Financing", "sme-financing", "financing")
-        self.draft = self._add("Draft Product", "draft-product", "accounts", live=False)
+        self.loan = self._add("SME Financing", "sme-financing")
+        self.other = self._add("Asset Financing", "asset-financing")
+        self.draft = self._add("Draft Product", "draft-product", live=False)
 
-    def _add(self, title, slug, category, live=True):
+    def _add(self, title, slug, live=True):
         page = ProductPage(
             title=title,
             slug=slug,
-            category=category,
             summary="Lorem ipsum dolor sit amet.",
             key_features=[{"type": "feature", "value": "Consectetur adipiscing elit"}],
             body=[{"type": "rich_text", "value": "<p>Sed do eiusmod.</p>"}],
@@ -39,26 +38,20 @@ class ProductTests(WagtailPageTestCase):
     def test_index_allows_only_product_children(self):
         self.assertAllowedSubpageTypes(ProductIndexPage, {ProductPage})
 
-    def test_index_lists_live_products_grouped_by_category(self):
+    def test_index_lists_only_live_products(self):
         response = self.client.get(self.index.url)
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Prime Account")
         self.assertContains(response, "SME Financing")
+        self.assertContains(response, "Asset Financing")
         self.assertNotContains(response, "Draft Product")
 
-    def test_index_renders_a_heading_per_non_empty_category(self):
-        response = self.client.get(self.index.url)
-        self.assertContains(response, "Accounts")
-        self.assertContains(response, "Financing")
-        self.assertNotContains(response, "Digital services")
-
     def test_product_page_renders_summary_features_and_body(self):
-        response = self.client.get(self.account.url)
+        response = self.client.get(self.loan.url)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Lorem ipsum dolor sit amet.")
         self.assertContains(response, "Consectetur adipiscing elit")
         self.assertContains(response, "Sed do eiusmod.")
 
     def test_product_page_links_back_to_its_index(self):
-        response = self.client.get(self.account.url)
+        response = self.client.get(self.loan.url)
         self.assertContains(response, self.index.url)

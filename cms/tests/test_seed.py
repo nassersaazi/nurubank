@@ -21,7 +21,7 @@ class SeedCommandTests(TestCase):
 
     def test_builds_the_expected_tree(self):
         self.assertEqual(HomePage.objects.live().count(), 1)
-        self.assertEqual(ProductPage.objects.live().count(), 17)
+        self.assertEqual(ProductPage.objects.live().count(), 6)
         self.assertEqual(NewsPage.objects.live().count(), 6)
         self.assertEqual(JobPage.objects.live().count(), 4)
         self.assertEqual(ContactPage.objects.live().count(), 1)
@@ -33,7 +33,10 @@ class SeedCommandTests(TestCase):
         self.assertIsInstance(site.root_page.specific, HomePage)
 
     def test_populates_navigation_and_footer_settings(self):
-        self.assertGreaterEqual(len(NavigationSettings.objects.first().primary_nav), 5)
+        self.assertEqual(
+            [b.value["label"] for b in NavigationSettings.objects.first().primary_nav],
+            ["About Us", "Products", "News", "Careers", "Contact Us"],
+        )
         self.assertTrue(FooterSettings.objects.first().about_text)
 
     def test_seeded_content_names_no_real_regulator(self):

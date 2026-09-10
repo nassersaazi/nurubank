@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% load wagtailcore_tags %}
 
+{# The home page title is already the organisation's full name; appending the
+   short name again would just read as a stutter. #}
+{% block title %}{{ page.seo_title|default:page.title }}{% endblock %}
+
 {% block content %}
   {% include "partials/hero.html" %}
 

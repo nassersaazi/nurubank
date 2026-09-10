@@ -3,7 +3,7 @@ from wagtail.models import Page, Site
 from cms.models import HomePage
 
 
-def make_home(title="Nuru Microfinance Bank", slug="home"):
+def make_home(title="Africa Islamic Finance and Social Development Initiative", slug="home"):
     """Replace Wagtail's stock welcome page with a HomePage at the site root.
 
     Wagtail's initial migration ships a plain Page at slug "home"; it has to go
