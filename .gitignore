@@ -10,3 +10,6 @@ cms/static/js/alpine.js
 .venv/
 .pytest_cache/
 nurubank/settings/local.py
+.admin_password
+nginx-nurubank.conf
+nurubank.service
