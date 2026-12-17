@@ -1,0 +1,18 @@
+{% load wagtailcore_tags %}
+{% with link=value.link %}
+<section class="py-10 sm:py-14{% if value.tinted %} band bg-brand-900/5{% endif %}">
+  <div class="shell flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+    <div class="max-w-prose">
+      <h2 class="heading-2">{{ value.heading }}</h2>
+      {% if value.intro %}<p class="prose-body mt-3 text-lg">{{ value.intro }}</p>{% endif %}
+    </div>
+    {% if link.label %}
+      <a href="{% if link.page %}{{ link.page.url }}{% else %}{{ link.url }}{% endif %}"
+         class="font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">
+        {{ link.label }} <span aria-hidden="true">&rarr;</span>
+      </a>
+    {% endif %}
+  </div>
+  {% include "blocks/card_grid.html" with value=value.cards numbered=value.numbered %}
+</section>
+{% endwith %}

@@ -66,6 +66,25 @@ class CardBlock(blocks.StructBlock):
     link = LinkBlock(required=False)
 
 
+class SectionBlock(blocks.StructBlock):
+    """A titled landing-page section: heading, intro, optional "see all" link,
+    and a row of cards. Optionally tinted, optionally numbered as steps."""
+
+    heading = blocks.CharBlock(max_length=120)
+    intro = blocks.TextBlock(required=False, max_length=300)
+    link = LinkBlock(required=False, help_text='e.g. "See all products"')
+    cards = blocks.ListBlock(CardBlock())
+    numbered = blocks.BooleanBlock(
+        required=False, help_text="Number the cards as steps (1, 2, 3...)."
+    )
+    tinted = blocks.BooleanBlock(required=False, help_text="Light green background.")
+
+    class Meta:
+        icon = "doc-full-inverse"
+        template = "blocks/section.html"
+        label = "Section with cards"
+
+
 class StatBlock(blocks.StructBlock):
     value = blocks.CharBlock(max_length=16, help_text="e.g. 24, 180k, 99%")
     label = blocks.CharBlock(max_length=60)
@@ -93,6 +112,7 @@ class ContentStreamBlock(blocks.StreamBlock):
     card_grid = blocks.ListBlock(
         CardBlock(), icon="grip", template="blocks/card_grid.html", label="Card grid"
     )
+    section = SectionBlock()
     stats = blocks.ListBlock(
         StatBlock(), icon="table", template="blocks/stats.html", label="Statistics"
     )

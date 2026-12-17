@@ -22,7 +22,8 @@ Tablet (two columns): an odd count opens with one full-width card.
         {% else %}lg:w-[calc((100%-3rem)/3)]{% endif %}">
         {% if card.image %}{% image card.image.image fill-640x360 class="h-44 w-full object-cover" alt=card.image.alt_text loading="lazy" %}{% endif %}
         <div class="card-body">
-          <h3 class="card-title">{{ card.title }}</h3>
+          {% if numbered %}<span class="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white" aria-hidden="true">{{ i }}</span>{% endif %}
+          <h3 class="card-title">{% if numbered %}<span class="sr-only">Step {{ i }}: </span>{% endif %}{{ card.title }}</h3>
           {% if card.text %}<p class="card-text">{{ card.text }}</p>{% endif %}
           {% if card.link.label %}
             <a href="{% if card.link.page %}{{ card.link.page.url }}{% else %}{{ card.link.url }}{% endif %}"

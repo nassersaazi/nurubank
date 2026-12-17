@@ -5,9 +5,12 @@
     "css": "tailwindcss -i cms/static/css/source.css -o cms/static/css/app.css --minify",
     "css:watch": "tailwindcss -i cms/static/css/source.css -o cms/static/css/app.css --watch",
     "js": "cp node_modules/alpinejs/dist/cdn.min.js cms/static/js/alpine.js",
-    "build": "npm run css && npm run js"
+    "build": "npm run css && npm run js && npm run fonts",
+    "fonts": "mkdir -p cms/static/fonts && cp node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2 node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2 node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-italic.woff2 cms/static/fonts/"
   },
   "devDependencies": {
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "@tailwindcss/cli": "^4.1.0",
     "alpinejs": "^3.14.9"
   }

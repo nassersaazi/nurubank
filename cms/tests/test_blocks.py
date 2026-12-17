@@ -38,6 +38,7 @@ class ContentStreamBlockTests(TestCase):
                 "image",
                 "cta",
                 "card_grid",
+                "section",
                 "stats",
                 "accordion",
                 "gallery",

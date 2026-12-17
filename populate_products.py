@@ -259,4 +259,26 @@ for slug in OLD:
         page.unpublish()
         print(f"  unpublished: {page.title}")
 
+# Point the footer at the new catalogue instead of the retired pages.
+from cms.settings import FooterSettings  # noqa: E402
+
+
+def links(slugs):
+    out = []
+    for slug in slugs:
+        page = Page.objects.filter(slug=slug, live=True).first()
+        if page:
+            label = page.title.split(" (")[0]  # "Murabaha (Cost-Plus...)" -> "Murabaha"
+            out.append(("link", {"label": label, "page": page, "url": ""}))
+    return out
+
+
+footer = FooterSettings.objects.first() or FooterSettings()
+footer.column_one_heading = "Financing"
+footer.column_one_links = links([s["slug"] for s in CORE])
+footer.column_two_heading = "Services"
+footer.column_two_links = links([s["slug"] for s in ANCILLARY])
+footer.save()
+print("=== Footer links updated ===")
+
 print("DONE")

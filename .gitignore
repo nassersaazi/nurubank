@@ -13,3 +13,4 @@ nurubank/settings/local.py
 .admin_password
 nginx-nurubank.conf
 nurubank.service
+cms/static/fonts/
