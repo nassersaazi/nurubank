@@ -3,7 +3,6 @@ from cms.models.careers import CareersPage, JobPage
 from cms.models.contact import ContactFormField, ContactPage
 from cms.models.home import HeroSlide, HomePage
 from cms.models.media import CustomDocument, CustomImage, Rendition
-from cms.models.news import NewsIndexPage, NewsPage
 from cms.models.products import ProductIndexPage, ProductPage
 from cms.models.standard import StandardPage
 
@@ -22,8 +21,6 @@ __all__ = [
     "HeroSlide",
     "HomePage",
     "JobPage",
-    "NewsIndexPage",
-    "NewsPage",
     "ProductIndexPage",
     "ProductPage",
     "Rendition",

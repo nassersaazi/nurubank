@@ -24,8 +24,6 @@ from cms.models import (
     HeroSlide,
     HomePage,
     JobPage,
-    NewsIndexPage,
-    NewsPage,
     ProductIndexPage,
     ProductPage,
     StandardPage,
@@ -102,13 +100,12 @@ class Command(BaseCommand):
 
         home = self._home(root, site)
         products = self._products(home)
-        news = self._news(home)
         careers = self._careers(home)
         branches = self._branches(home)
         contact = self._contact(home)
         standard = self._standard_pages(home)
         self._hero(home)
-        self._settings(products, news, careers, branches, contact, standard)
+        self._settings(products, careers, branches, contact, standard)
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -245,24 +242,6 @@ class Command(BaseCommand):
             home, "Products", "products", FINANCING, offset=10
         )
 
-    def _news(self, home):
-        index = self._publish(
-            home, NewsIndexPage(title="News", slug="news", intro=LOREM_SHORT)
-        )
-        today = timezone.localdate()
-        for i in range(6):
-            self._publish(
-                index,
-                NewsPage(
-                    title=f"Lorem ipsum announcement {i + 1}",
-                    slug=f"lorem-ipsum-announcement-{i + 1}",
-                    date=today - timedelta(days=i * 9),
-                    summary=LOREM_SHORT,
-                    body=[{"type": "rich_text", "value": LOREM_HTML}],
-                ),
-            )
-        return index
-
     def _careers(self, home):
         index = self._publish(
             home,
@@ -375,7 +354,7 @@ class Command(BaseCommand):
     # --- settings -------------------------------------------------------
 
     def _settings(
-        self, products, news, careers, branches, contact, standard
+        self, products, careers, branches, contact, standard
     ):
         def item(label, page=None, url="", children=()):
             return {
@@ -399,7 +378,6 @@ class Command(BaseCommand):
             primary_nav=[
                 item("About Us", standard["about"]),
                 item("Products", products),
-                item("News", news),
                 item("Careers", careers),
                 item("Contact Us", contact),
             ],

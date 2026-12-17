@@ -57,7 +57,6 @@ class HomePage(Page):
     parent_page_types = ["wagtailcore.Page"]
     template = "cms/home_page.html"
 
-    LATEST_NEWS_COUNT = 3
     OPEN_JOBS_COUNT = 2
 
     intro = RichTextField(
@@ -77,16 +76,10 @@ class HomePage(Page):
         # Imported here to avoid a circular import: both modules below name
         # cms.HomePage as their parent page type.
         from cms.models.careers import JobPage
-        from cms.models.news import NewsPage
 
         context = super().get_context(request, *args, **kwargs)
-        # descendant_of(self) rather than child_of a named index, so the feeds
-        # are simply empty when those index pages do not exist yet.
-        context["latest_news"] = list(
-            NewsPage.objects.descendant_of(self)
-            .live()
-            .order_by("-date", "-pk")[: self.LATEST_NEWS_COUNT]
-        )
+        # descendant_of(self) rather than child_of a named index, so the feed
+        # is simply empty when that index page does not exist yet.
         context["open_jobs"] = list(
             JobPage.objects.descendant_of(self)
             .live()

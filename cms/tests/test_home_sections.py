@@ -1,9 +1,9 @@
-from datetime import date, timedelta
+from datetime import timedelta
 
 from django.utils import timezone
 from wagtail.test.utils import WagtailPageTestCase
 
-from cms.models import CareersPage, HeroSlide, JobPage, NewsIndexPage, NewsPage
+from cms.models import CareersPage, HeroSlide, JobPage
 from cms.tests.helpers import make_home
 
 
@@ -29,19 +29,6 @@ class HomeSectionTests(WagtailPageTestCase):
         )
         self.home.save()
         self.home.save_revision().publish()
-
-        news = NewsIndexPage(title="News", slug="news")
-        self.home.add_child(instance=news)
-        news.save_revision().publish()
-        for i in range(5):
-            article = NewsPage(
-                title=f"Lorem article {i}",
-                slug=f"lorem-article-{i}",
-                date=date(2026, 1, 1) + timedelta(days=i),
-                summary="Dolor sit amet.",
-            )
-            news.add_child(instance=article)
-            article.save_revision().publish()
 
         careers = CareersPage(title="Careers", slug="careers")
         self.home.add_child(instance=careers)
@@ -77,18 +64,12 @@ class HomeSectionTests(WagtailPageTestCase):
     def test_body_stream_is_rendered(self):
         self.assertContains(self.response, "Lorem branches")
 
-    def test_shows_the_three_newest_articles(self):
-        titles = [a.title for a in self.response.context["latest_news"]]
-        self.assertEqual(titles, ["Lorem article 4", "Lorem article 3", "Lorem article 2"])
-
     def test_shows_two_soonest_closing_open_jobs(self):
         titles = [j.title for j in self.response.context["open_jobs"]]
         self.assertEqual(titles, ["Lorem role 0", "Lorem role 1"])
 
-    def test_feeds_are_empty_when_the_index_pages_are_missing(self):
-        NewsIndexPage.objects.all().delete()
+    def test_jobs_feed_is_empty_when_the_index_page_is_missing(self):
         CareersPage.objects.all().delete()
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(list(response.context["latest_news"]), [])
         self.assertEqual(list(response.context["open_jobs"]), [])

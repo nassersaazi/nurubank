@@ -7,7 +7,6 @@ from cms.models import (
     ContactPage,
     HomePage,
     JobPage,
-    NewsPage,
     ProductPage,
     StandardPage,
 )
@@ -22,7 +21,6 @@ class SeedCommandTests(TestCase):
     def test_builds_the_expected_tree(self):
         self.assertEqual(HomePage.objects.live().count(), 1)
         self.assertEqual(ProductPage.objects.live().count(), 6)
-        self.assertEqual(NewsPage.objects.live().count(), 6)
         self.assertEqual(JobPage.objects.live().count(), 4)
         self.assertEqual(ContactPage.objects.live().count(), 1)
         self.assertEqual(BranchIndexPage.objects.first().branches.count(), 6)
@@ -35,7 +33,7 @@ class SeedCommandTests(TestCase):
     def test_populates_navigation_and_footer_settings(self):
         self.assertEqual(
             [b.value["label"] for b in NavigationSettings.objects.first().primary_nav],
-            ["About Us", "Products", "News", "Careers", "Contact Us"],
+            ["About Us", "Products", "Careers", "Contact Us"],
         )
         self.assertTrue(FooterSettings.objects.first().about_text)
 
@@ -67,7 +65,7 @@ class WholeSiteSmokeTests(TestCase):
 
     def test_every_live_page_returns_200(self):
         pages = Page.objects.live().public().exclude(depth=1)
-        self.assertGreater(pages.count(), 25)
+        self.assertGreater(pages.count(), 20)
         for page in pages:
             url = page.get_url()
             if url is None:

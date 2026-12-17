@@ -111,7 +111,7 @@
     @apply pb-0;
   }
 
-  /* Every card on the site: product, news, job, branch, card-grid block.
+  /* Every card on the site: product, job, branch, card-grid block.
      Hairline border + soft layered shadow; linked cards lift on hover and the
      title link stretches over the whole card. */
   .card {
