@@ -18,6 +18,27 @@ Brand colours come from `cms/static/img/logo.svg` — green `#068b45`, gold
     uv run python manage.py createsuperuser
     uv run python manage.py runserver
 
+## Run it in Docker
+
+Postgres, gunicorn, and Caddy (HTTPS + uploaded media):
+
+    cp .env.example .env       # then set SECRET_KEY, POSTGRES_PASSWORD, SITE_ADDRESS
+    docker compose up -d --build
+    docker compose exec web python manage.py createsuperuser
+
+To load content into a fresh database, seed and then populate, in this order:
+
+    docker compose exec -T web python manage.py seed_demo_content --fresh
+    docker compose exec -T web python manage.py shell < populate_aifsdi.py
+    docker compose exec -T web python manage.py shell < populate_products.py
+
+To copy content from a local database instead (exact copy, images included),
+run `./export_content.sh` locally, copy `content.json` and `media.tar.gz` to
+the server, and run `./import_content.sh` there. It replaces everything.
+
+With `SITE_ADDRESS=localhost` Caddy uses its own local certificate (expect a
+browser warning). Set it to the real domain and Caddy fetches a certificate.
+
 ## Develop
 
     npm run css:watch          # rebuild Tailwind on template changes
