@@ -13,6 +13,3 @@ nurubank/settings/local.py
 .admin_password
 nginx-nurubank.conf
 nurubank.service
-.env
-content.json
-media.tar.gz
