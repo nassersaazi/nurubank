@@ -14,3 +14,4 @@ nurubank/settings/local.py
 nginx-nurubank.conf
 nurubank.service
 cms/static/fonts/
+.env
