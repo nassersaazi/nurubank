@@ -258,7 +258,6 @@ class Command(BaseCommand):
                     slug=f"lorem-ipsum-announcement-{i + 1}",
                     date=today - timedelta(days=i * 9),
                     summary=LOREM_SHORT,
-                    lead_image=self._image(f"News {i}", 50 + i),
                     body=[{"type": "rich_text", "value": LOREM_HTML}],
                 ),
             )
@@ -355,7 +354,6 @@ class Command(BaseCommand):
                     title=title,
                     slug=slug,
                     intro=LOREM_SHORT,
-                    hero_image=self._image(title, 60 + len(created)),
                     body=self._body()
                     if slug != "faq"
                     else [

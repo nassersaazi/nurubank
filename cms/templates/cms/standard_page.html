@@ -9,11 +9,10 @@
     </div>
   </div>
 
-  {% if page.hero_image %}
-    <div class="shell -mt-8">
-      {% image page.hero_image fill-1600x600 class="w-full rounded-lg shadow-sm" alt="" %}
-    </div>
-  {% endif %}
-
-  {% include_block page.body %}
+  <div class="page-body">
+    {% if page.hero_image %}
+      <div class="shell py-7">{% image page.hero_image fill-1600x600 class="w-full rounded-xl" alt="" %}</div>
+    {% endif %}
+    {% include_block page.body %}
+  </div>
 {% endblock %}

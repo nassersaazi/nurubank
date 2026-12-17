@@ -8,7 +8,7 @@
     </div>
   </div>
 
-  <div class="shell section">
+  <div class="page-body"><div class="shell py-7">
     {% if articles %}
       <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {% for article in articles %}{% include "partials/news_card.html" %}{% endfor %}
@@ -19,4 +19,5 @@
   </div>
 
   {% include "partials/pagination.html" %}
+  </div>
 {% endblock %}

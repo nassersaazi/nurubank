@@ -1,20 +1,39 @@
 {% load wagtailimages_tags %}
-<div class="shell section">
-  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+{% comment %}
+Every row comes out full, whatever the card count.
+Desktop: up to 5 cards share one row, 8 run in quarters; otherwise threes, with the
+leftover taken up front: n%3==2 opens with a row of 2 (5 -> 2+3),
+n%3==1 opens with a row of 4 (7 -> 4+3).
+Tablet (two columns): an odd count opens with one full-width card.
+{% endcomment %}
+{% with n=value|length %}
+<div class="shell py-7">
+  <ul class="flex flex-wrap gap-6">
     {% for card in value %}
-      <li class="flex flex-col overflow-hidden rounded-lg border border-brand-900/15 bg-white">
+      {% with i=forloop.counter r=n|divisibleby:3 %}
+      <li class="card w-full
+        {% if n|divisibleby:2 or i > 1 %}sm:w-[calc((100%-1.5rem)/2)]{% endif %}
+        {% if n <= 2 %}
+        {% elif n == 4 or n == 8 %}lg:w-[calc((100%-4.5rem)/4)]
+        {% elif n == 5 %}lg:w-[calc((100%-6rem)/5)]
+        {% elif r %}lg:w-[calc((100%-3rem)/3)]
+        {% elif n|add:1|divisibleby:3 and i <= 2 %}lg:w-[calc((100%-1.5rem)/2)]
+        {% elif n|add:2|divisibleby:3 and i <= 4 %}lg:w-[calc((100%-4.5rem)/4)]
+        {% else %}lg:w-[calc((100%-3rem)/3)]{% endif %}">
         {% if card.image %}{% image card.image.image fill-640x360 class="h-44 w-full object-cover" alt=card.image.alt_text loading="lazy" %}{% endif %}
-        <div class="flex flex-1 flex-col p-5">
-          <h3 class="font-display text-xl text-brand-900">{{ card.title }}</h3>
-          {% if card.text %}<p class="mt-2 flex-1 text-sm leading-relaxed text-brand-900/80">{{ card.text }}</p>{% endif %}
+        <div class="card-body">
+          <h3 class="card-title">{{ card.title }}</h3>
+          {% if card.text %}<p class="card-text">{{ card.text }}</p>{% endif %}
           {% if card.link.label %}
             <a href="{% if card.link.page %}{{ card.link.page.url }}{% else %}{{ card.link.url }}{% endif %}"
-               class="mt-4 font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">
+               class="card-link">
               {{ card.link.label }} <span aria-hidden="true">&rarr;</span>
             </a>
           {% endif %}
         </div>
       </li>
+      {% endwith %}
     {% endfor %}
   </ul>
 </div>
+{% endwith %}

@@ -1,13 +1,11 @@
 {% load wagtailimages_tags %}
-<li class="flex flex-col overflow-hidden rounded-lg border border-brand-900/15 bg-white">
+<li class="card">
   {% if article.lead_image %}
     {% image article.lead_image fill-640x360 class="h-44 w-full object-cover" alt="" loading="lazy" %}
   {% endif %}
-  <div class="flex flex-1 flex-col p-5">
-    <time datetime="{{ article.date|date:'Y-m-d' }}" class="text-xs uppercase tracking-wide text-brand-900/60">{{ article.date|date:"j F Y" }}</time>
-    <h3 class="mt-2 font-display text-xl text-brand-900">
-      <a href="{{ article.url }}" class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700">{{ article.title }}</a>
-    </h3>
-    <p class="mt-2 flex-1 text-sm leading-relaxed text-brand-900/80">{{ article.summary }}</p>
+  <div class="card-body">
+    <time datetime="{{ article.date|date:'Y-m-d' }}" class="card-meta">{{ article.date|date:"j F Y" }}</time>
+    <h3 class="card-title mt-2"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+    <p class="card-text">{{ article.summary }}</p>
   </div>
 </li>

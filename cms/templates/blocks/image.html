@@ -1,5 +1,5 @@
 {% load wagtailimages_tags %}
-<figure class="shell my-10">
+<figure class="shell py-7">
   {% image value.image fill-1200x630 class="w-full rounded-lg" alt=value.alt_text decoding="async" loading="lazy" %}
   {% if value.caption %}<figcaption class="mt-2 text-sm text-brand-900/70">{{ value.caption }}</figcaption>{% endif %}
 </figure>

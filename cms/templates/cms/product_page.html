@@ -14,10 +14,11 @@
     </div>
   </div>
 
+  <div class="page-body">
   {% if page.key_features %}
-    <div class="shell section !pb-0">
-      <h2 class="heading-2 text-2xl">Key features</h2>
-      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+    <div class="shell py-7">
+      <h2 class="font-display text-2xl font-semibold text-brand-900">Key features</h2>
+      <ul class="mt-4 grid max-w-prose gap-3 sm:grid-cols-2">
         {% for feature in page.key_features %}
           <li class="flex gap-3 rounded-md bg-brand-900/5 p-4 text-sm text-brand-900/80">
             <span class="text-brand-600" aria-hidden="true">&#10003;</span>{{ feature.value }}
@@ -28,4 +29,5 @@
   {% endif %}
 
   {% include_block page.body %}
+  </div>
 {% endblock %}

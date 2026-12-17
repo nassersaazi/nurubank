@@ -94,6 +94,62 @@
   .prose-body {
     @apply max-w-prose text-base leading-relaxed text-brand-900/80;
   }
+
+  /* Vertical rhythm: every body block and page section is `shell py-7`, and
+     .page-body wraps them, so every gap (title band to content, block to
+     block) is the same 3.5rem. Full-bleed `.band` blocks (CTA, stats) bring
+     their own padding, so the wrapper drops its own beside them. */
+  .page-body {
+    @apply py-7;
+  }
+  /* Wagtail wraps each StreamField block in its own <div>, so the band can
+     sit one level down. */
+  .page-body:has(> .band:first-child, > :first-child > .band) {
+    @apply pt-0;
+  }
+  .page-body:has(> .band:last-child, > :last-child > .band) {
+    @apply pb-0;
+  }
+
+  /* Every card on the site: product, news, job, branch, card-grid block.
+     Hairline border + soft layered shadow; linked cards lift on hover and the
+     title link stretches over the whole card. */
+  .card {
+    @apply relative flex flex-col overflow-hidden rounded-xl border border-brand-900/10
+           bg-white shadow-[0_1px_2px_rgb(2_62_31/0.04),0_4px_12px_rgb(2_62_31/0.04)]
+           transition duration-200;
+  }
+  .card:has(.card-title a):hover {
+    @apply -translate-y-0.5 border-brand-900/20
+           shadow-[0_2px_4px_rgb(2_62_31/0.06),0_12px_28px_rgb(2_62_31/0.10)];
+  }
+  .card-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .card-body {
+    @apply flex flex-1 flex-col p-6;
+  }
+  .card-meta {
+    @apply text-xs font-medium uppercase tracking-wide text-brand-900/60;
+  }
+  .card-title {
+    @apply font-display text-xl font-semibold text-brand-900;
+  }
+  .card-title a {
+    @apply hover:text-brand-600 focus-visible:outline-none;
+  }
+  .card:has(.card-title a:focus-visible) {
+    @apply ring-2 ring-brand-700 ring-offset-2;
+  }
+  .card-text {
+    @apply mt-2 flex-1 text-sm leading-relaxed text-brand-900/80;
+  }
+  .card-link {
+    @apply mt-4 font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-brand-700;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

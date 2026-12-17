@@ -96,6 +96,11 @@ home.body = [
         + p(VISION),
     ),
     (
+        "rich_text",
+        h("What we do")
+        + p("We bridge Islamic finance principles and grassroots economic empowerment."),
+    ),
+    (
         "card_grid",
         [
             {
@@ -217,19 +222,22 @@ if about:
             ),
         ),
         (
-            "table",
-            {
-                "table_caption": "Our values",
-                "first_row_is_table_header": True,
-                "data": [
-                    ["Value", "What it means to us"],
-                    ["Shariah Compliance", "Every product and process is guided by Islamic ethical principles."],
-                    ["Inclusion", "Serving marginalized groups regardless of gender, ethnicity, or religion."],
-                    ["Affordability", "Fair, accessible pricing that does not burden the people we serve."],
-                    ["Social Equity", "We measure success by the wellbeing of communities, not just returns."],
-                    ["Integrity & Transparency", "We operate with honesty, accountability, and respect for those we serve."],
-                ],
-            },
+            "rich_text",
+            h("Our values")
+            + p("Five principles shape every product we offer and every decision we make."),
+        ),
+        (
+            "card_grid",
+            [
+                {"title": title, "text": text}
+                for title, text in [
+                    ("Shariah Compliance", "Every product and process is guided by Islamic ethical principles."),
+                    ("Inclusion", "Serving marginalized groups regardless of gender, ethnicity, or religion."),
+                    ("Affordability", "Fair, accessible pricing that does not burden the people we serve."),
+                    ("Social Equity", "We measure success by the wellbeing of communities, not just returns."),
+                    ("Integrity & Transparency", "We operate with honesty, accountability, and respect for those we serve."),
+                ]
+            ],
         ),
         (
             "rich_text",

@@ -9,7 +9,8 @@
     </div>
   </div>
 
-  <div class="shell section max-w-2xl">
+  <div class="page-body">
+  <div class="shell py-7"><div class="max-w-prose">
     {% if form.errors %}
       <div role="alert" class="mb-6 rounded-md border border-error/40 bg-error/5 p-4 text-sm text-error">
         Your message was not sent. Please correct the highlighted fields.
@@ -29,7 +30,8 @@
       {% endfor %}
       <button type="submit" class="btn-primary">Send message</button>
     </form>
-  </div>
+  </div></div>
 
   {% include_block page.body %}
+  </div>
 {% endblock %}

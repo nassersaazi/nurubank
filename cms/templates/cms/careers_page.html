@@ -9,9 +9,10 @@
     </div>
   </div>
 
+  <div class="page-body">
   {% include_block page.body %}
 
-  <section class="shell section" aria-labelledby="open-roles">
+  <section class="shell py-7" aria-labelledby="open-roles">
     <h2 id="open-roles" class="heading-2">Open roles</h2>
     {% if jobs %}
       <ul class="mt-8 grid gap-6 lg:grid-cols-2">
@@ -23,4 +24,5 @@
   </section>
 
   {% include "partials/pagination.html" %}
+  </div>
 {% endblock %}
